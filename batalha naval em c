@@ -1,0 +1,76 @@
+#include <stdio.h>
+
+#define TAM 5   // Tamanho do tabuleiro (5x5)
+
+// Função para mostrar o tabuleiro visível ao jogador
+void mostrarTabuleiro(char tab[TAM][TAM]) {
+    printf("\n   0 1 2 3 4\n");
+    for (int i = 0; i < TAM; i++) {
+        printf("%d  ", i);
+        for (int j = 0; j < TAM; j++) {
+            printf("%c ", tab[i][j]);
+        }
+        printf("\n");
+    }
+}
+
+int main() {
+
+    char tabuleiro[TAM][TAM];
+    char tabuleiroReal[TAM][TAM];
+
+    // Inicializar os tabuleiros
+    for (int i = 0; i < TAM; i++) {
+        for (int j = 0; j < TAM; j++) {
+            tabuleiro[i][j] = '~';      // representação visível (água)
+            tabuleiroReal[i][j] = '0';  // representação real (oculta)
+        }
+    }
+
+    // Posiciona navios fixos (pode alterar)
+    tabuleiroReal[1][1] = 'N';
+    tabuleiroReal[3][4] = 'N';
+    tabuleiroReal[0][2] = 'N';
+
+    int acertos = 0;
+    int totalNavios = 3;
+
+    printf("=== JOGO DE BATALHA NAVAL ===\n");
+
+    while (acertos < totalNavios) {
+
+        mostrarTabuleiro(tabuleiro);
+
+        int x, y;
+        printf("\nDigite a linha: ");
+        scanf("%d", &x);
+        printf("Digite a coluna: ");
+        scanf("%d", &y);
+
+        // Validação de coordenadas
+        if (x < 0 || x >= TAM || y < 0 || y >= TAM) {
+            printf("⚠️ Coordenada inválida! Tente novamente.\n");
+            continue;
+        }
+
+        // Verificação de acerto
+        if (tabuleiroReal[x][y] == 'N') {
+            printf("🎯 ACERTOU um navio!\n");
+            tabuleiro[x][y] = 'X'; // marca acerto
+            tabuleiroReal[x][y] = '0'; // remove navio para não contar duas vezes
+            acertos++;
+        } 
+        else if (tabuleiro[x][y] == 'O' || tabuleiro[x][y] == 'X') {
+            printf("⚠️ Você já tentou essa posição!\n");
+        }
+        else {
+            printf("💧 Errou!\n");
+            tabuleiro[x][y] = 'O'; // marca erro
+        }
+    }
+
+    printf("\n🔥 Todos os navios foram destruídos! Você venceu!\n");
+    mostrarTabuleiro(tabuleiro);
+
+    return 0;
+}
